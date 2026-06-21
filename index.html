@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise For You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff1f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            text-align: center;
+            z-index: 10;
+            border: 2px solid #fecdd3;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #e11d48;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #4b5563;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: #be123c;
+            font-weight: bold;
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #f43f5e;
+            transform: rotate(45deg);
+            animation: floatUp 4s infinite linear;
+            bottom: -20px;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #f43f5e;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(45deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(45deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+
+    <!-- Main Message Card -->
+    <div class="card">
+        <h1>Meri Pyari Wife ke liye ❤️</h1>
+        <p>
+            Maan sakta hoon ki yeh din aapke liye thode tough, thode thaka dene wale aur pain-filled hote hain. Aapki body itna sab kuch endure karti hai, isliye mujhe laga ki aapko yeh yaad dilana zaroori hai ki aap kitni strong aur amazing hain.<br><br>
+
+            Aap bas <span class="highlight">aaram kijiye</span>, koi stress mat lijiye aur mujhe mauka dijiye ki main aapka din thoda aur cute aur achha bana sakun. Aapki har khushi aur comfort mere liye sabse pehle hai. Aap jaisi caring aur samajhdar patni paana mere liye kisi blessing se kam nahi hai.<br><br>
+
+            Main hamesha aapke paas hoon. Apna dhyan rakhiye, hydrated rahiye, aur main hamesha apke har dard ko apna samajhkar apke liye sab kuch karne ke liye taiyaar hoon jo aap bole Aap mere dil ki jaan hain <span class="highlight">I love you so much!</span> ✨
+        </p>
+    </div>
+
+</body>
+  </html>
